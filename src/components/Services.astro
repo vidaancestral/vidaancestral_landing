@@ -1,4 +1,8 @@
 ---
+const WA_NUMBER = '573243935727';
+const wa = (msg: string) =>
+  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
 const services = [
   {
     id: 'rituals',
@@ -7,6 +11,7 @@ const services = [
     cta: 'Book a Ritual',
     icon: 'cauldron',
     color: '#C084FC',
+    href: wa('¡Hola! Estoy interesado/a en reservar un Ritual Personalizado. ¿Me puedes dar más información?'),
   },
   {
     id: 'riego',
@@ -15,6 +20,7 @@ const services = [
     cta: 'Restore Your Flow',
     icon: 'drops',
     color: '#60A5FA',
+    href: wa('¡Hola! Estoy interesado/a en los Riegos Energéticos. ¿Me puedes dar más información?'),
   },
   {
     id: 'esoteric',
@@ -23,6 +29,7 @@ const services = [
     cta: 'Shop the Collection',
     icon: 'sigil',
     color: '#F5C77A',
+    href: wa('¡Hola! Estoy interesado/a en los Productos Esotéricos. ¿Me puedes dar más información?'),
   },
   {
     id: 'baths',
@@ -31,6 +38,7 @@ const services = [
     cta: 'Elevate Your Aura',
     icon: 'bath',
     color: '#F9A8D4',
+    href: wa('¡Hola! Estoy interesado/a en los Baños Espirituales. ¿Me puedes dar más información?'),
   },
   {
     id: 'essences',
@@ -39,6 +47,7 @@ const services = [
     cta: 'Explore Essences',
     icon: 'vial',
     color: '#6EE7B7',
+    href: wa('¡Hola! Estoy interesado/a en las Esencias Energéticas. ¿Me puedes dar más información?'),
   },
   {
     id: 'tarot',
@@ -47,6 +56,7 @@ const services = [
     cta: 'Consult the Cards',
     icon: 'tarot',
     color: '#C084FC',
+    href: wa('¡Hola! Estoy interesado/a en una Lectura de Tarot. ¿Me puedes dar más información?'),
   },
   {
     id: 'channeling',
@@ -55,6 +65,7 @@ const services = [
     cta: 'Open the Channel',
     icon: 'moon',
     color: '#818CF8',
+    href: wa('¡Hola! Estoy interesado/a en una Canalización Espiritual. ¿Me puedes dar más información?'),
   },
   {
     id: 'religious',
@@ -63,6 +74,7 @@ const services = [
     cta: 'View Products',
     icon: 'cross',
     color: '#F59E0B',
+    href: wa('¡Hola! Estoy interesado/a en los Productos Religiosos. ¿Me puedes dar más información?'),
   },
 ];
 ---
@@ -292,7 +304,7 @@ const services = [
           <div class="card-body">
             <h3 class="card-title font-cinzel" data-i18n={`services.${svc.id}.title`}>{svc.title}</h3>
             <p class="card-desc" data-i18n={`services.${svc.id}.desc`}>{svc.description}</p>
-            <a href={`#${svc.id}`} class="card-link" style={`color: ${svc.color};`}>
+            <a href={svc.href} class="card-link" style={`color: ${svc.color};`} target="_blank" rel="noopener noreferrer">
               <span data-i18n={`services.${svc.id}.cta`}>{svc.cta}</span> &nbsp;→
             </a>
           </div>

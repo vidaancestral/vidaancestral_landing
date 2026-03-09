@@ -1,193 +1,170 @@
 ---
 ---
 
-<!-- Wrapper provides 300vh scroll space; sticky inner pins for the card reveal -->
-<section id="readings" class="journey-wrapper">
-  <div class="journey-sticky">
+<section id="readings" class="journey-section">
 
-    <!-- Static header above the cards -->
-    <div class="journey-header">
-      <p class="section-overline" data-i18n="journey.overline">✦ &nbsp; Your Path &nbsp; ✦</p>
-      <h2 class="journey-title font-cinzel" data-i18n="journey.title">The Spiritual Journey</h2>
+  <!-- Header -->
+  <div class="journey-header reveal-up">
+    <p class="section-overline" data-i18n="journey.overline">✦ &nbsp; Your Path &nbsp; ✦</p>
+    <h2 class="journey-title font-cinzel" data-i18n="journey.title">The Spiritual Journey</h2>
+  </div>
+
+  <!-- Steps grid -->
+  <div class="steps-grid">
+
+    <!-- Connector line (desktop only) -->
+    <div class="steps-connector" aria-hidden="true">
+      <div class="connector-line"></div>
+      <div class="connector-dot dot-1"></div>
+      <div class="connector-dot dot-2"></div>
+      <div class="connector-dot dot-3"></div>
     </div>
 
-    <!-- Card stack -->
-    <div class="card-stack">
-
-      <!-- Card 1 -->
-      <div class="journey-card card-1">
-        <div class="card-inner glass-card">
-          <div class="card-num font-cinzel">01</div>
-          <div class="card-visual">
-            <!-- Candle igniting -->
-            <svg viewBox="0 0 120 160" class="card-svg" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="j1glow" cx="50%" cy="80%" r="60%">
-                  <stop offset="0%"   stop-color="#F5C77A" stop-opacity="0.35"/>
-                  <stop offset="100%" stop-color="transparent"/>
-                </radialGradient>
-                <linearGradient id="j1flame" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%"   stop-color="#F472B6"/>
-                  <stop offset="100%" stop-color="#F5C77A"/>
-                </linearGradient>
-              </defs>
-              <!-- Glow behind flame -->
-              <ellipse cx="60" cy="90" rx="50" ry="70" fill="url(#j1glow)"/>
-              <!-- Candle body -->
-              <rect x="42" y="90" width="36" height="60" rx="6" fill="#F9A8D4" opacity="0.9"/>
-              <!-- Wax texture lines -->
-              <line x1="42" y1="108" x2="78" y2="108" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-              <line x1="42" y1="125" x2="78" y2="125" stroke="rgba(255,255,255,0.1)"  stroke-width="1"/>
-              <!-- Wax drip -->
-              <path d="M48 90 C45 95 42 100 48 106 C54 100 51 95 48 90Z" fill="#F9A8D4" opacity="0.65"/>
-              <!-- Wick -->
-              <line x1="60" y1="90" x2="60" y2="78" stroke="#7850A0" stroke-width="2"/>
-              <!-- Flame outer -->
-              <path d="M60 78 C52 66 44 48 60 24 C76 48 68 66 60 78Z" fill="url(#j1flame)" class="flame-path"/>
-              <!-- Flame inner -->
-              <path d="M60 76 C54 66 50 52 60 36 C70 52 66 66 60 76Z" fill="#F9A8D4" class="flame-path" opacity="0.9"/>
-              <!-- Flame core -->
-              <path d="M60 74 C57 67 56 58 60 46 C64 58 63 67 60 74Z" fill="white" class="flame-path" opacity="0.75"/>
-              <!-- Sparkles around flame -->
-              <circle cx="44" cy="55" r="2" fill="#F5C77A" opacity="0.75" class="sparkle"/>
-              <circle cx="76" cy="45" r="1.5" fill="#F472B6" opacity="0.8" class="sparkle"/>
-              <circle cx="80" cy="70" r="1.5" fill="#FDF4FF" opacity="0.65" class="sparkle"/>
-              <circle cx="38" cy="72" r="1" fill="#C084FC" opacity="0.7" class="sparkle"/>
-            </svg>
-          </div>
-          <div class="card-content">
-            <h3 class="card-title font-cinzel" data-i18n="journey.card1.title">Set Your Intention</h3>
-            <p class="card-desc" data-i18n="journey.card1.desc">
-              Every ritual begins with a clear and sacred intention. Before the ceremony, we create space for you
-              to arrive fully — to voice what you seek, and to open your energy to receive.
-            </p>
-            <div class="card-tags">
-              <span class="tag" data-i18n="journey.card1.tag1">Clarity</span>
-              <span class="tag" data-i18n="journey.card1.tag2">Presence</span>
-              <span class="tag" data-i18n="journey.card1.tag3">Openness</span>
-            </div>
-          </div>
+    <!-- Step 1 -->
+    <article class="step-card reveal-up" style="--delay: 0.1s">
+      <div class="step-num font-cinzel">01</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 120 140" class="step-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="j1glow" cx="50%" cy="75%" r="60%">
+              <stop offset="0%"   stop-color="#F5C77A" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <linearGradient id="j1flame" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#F472B6"/>
+              <stop offset="100%" stop-color="#F5C77A"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="90" rx="50" ry="50" fill="url(#j1glow)"/>
+          <rect x="42" y="90" width="36" height="45" rx="6" fill="#F9A8D4" opacity="0.9"/>
+          <line x1="42" y1="108" x2="78" y2="108" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <line x1="42" y1="122" x2="78" y2="122" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+          <path d="M48 90 C45 95 42 100 48 106 C54 100 51 95 48 90Z" fill="#F9A8D4" opacity="0.65"/>
+          <line x1="60" y1="90" x2="60" y2="78" stroke="#7850A0" stroke-width="2"/>
+          <path d="M60 78 C52 66 44 48 60 24 C76 48 68 66 60 78Z" fill="url(#j1flame)" class="flame-path"/>
+          <path d="M60 76 C54 66 50 52 60 36 C70 52 66 66 60 76Z" fill="#F9A8D4" class="flame-path" opacity="0.9"/>
+          <path d="M60 74 C57 67 56 58 60 46 C64 58 63 67 60 74Z" fill="white" class="flame-path" opacity="0.75"/>
+          <circle cx="44" cy="55" r="2"   fill="#F5C77A" opacity="0.75" class="sparkle"/>
+          <circle cx="76" cy="45" r="1.5" fill="#F472B6" opacity="0.8"  class="sparkle"/>
+          <circle cx="80" cy="68" r="1.5" fill="#FDF4FF" opacity="0.65" class="sparkle"/>
+          <circle cx="38" cy="70" r="1"   fill="#C084FC" opacity="0.7"  class="sparkle"/>
+        </svg>
+      </div>
+      <div class="step-body">
+        <h3 class="step-title font-cinzel" data-i18n="journey.card1.title">Set Your Intention</h3>
+        <p class="step-desc" data-i18n="journey.card1.desc">
+          Every ritual begins with a clear and sacred intention. Before the ceremony, we create space for you
+          to arrive fully — to voice what you seek, and to open your energy to receive.
+        </p>
+        <div class="step-tags">
+          <span class="tag" data-i18n="journey.card1.tag1">Clarity</span>
+          <span class="tag" data-i18n="journey.card1.tag2">Presence</span>
+          <span class="tag" data-i18n="journey.card1.tag3">Openness</span>
         </div>
       </div>
+    </article>
 
-      <!-- Card 2 -->
-      <div class="journey-card card-2">
-        <div class="card-inner glass-card">
-          <div class="card-num font-cinzel">02</div>
-          <div class="card-visual">
-            <!-- Sacred symbol illuminating -->
-            <svg viewBox="0 0 120 160" class="card-svg sigil-card-svg" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="j2glow" cx="50%" cy="50%" r="55%">
-                  <stop offset="0%"   stop-color="#F5C77A" stop-opacity="0.3"/>
-                  <stop offset="100%" stop-color="transparent"/>
-                </radialGradient>
-                <linearGradient id="j2gold" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%"   stop-color="#F5C77A"/>
-                  <stop offset="100%" stop-color="#FAE0A6"/>
-                </linearGradient>
-              </defs>
-              <ellipse cx="60" cy="80" rx="56" ry="72" fill="url(#j2glow)"/>
-              <!-- Outer ring -->
-              <circle cx="60" cy="80" r="54" stroke="url(#j2gold)" stroke-width="1.2" fill="none" opacity="0.55"/>
-              <!-- Inner ring -->
-              <circle cx="60" cy="80" r="40" stroke="url(#j2gold)" stroke-width="0.9" fill="none" opacity="0.4"/>
-              <!-- Sri Yantra-inspired triangles -->
-              <polygon points="60,20 95,80 25,80" stroke="url(#j2gold)" stroke-width="1.8" fill="rgba(245,199,122,0.07)"/>
-              <polygon points="60,140 95,80 25,80" stroke="url(#j2gold)" stroke-width="1.2" fill="rgba(245,199,122,0.05)" opacity="0.7"/>
-              <polygon points="60,30 90,78 30,78" stroke="url(#j2gold)" stroke-width="1" fill="rgba(245,199,122,0.04)" opacity="0.6"/>
-              <!-- Center eye -->
-              <ellipse cx="60" cy="80" rx="12" ry="7" stroke="url(#j2gold)" stroke-width="1" fill="rgba(245,199,122,0.12)"/>
-              <circle cx="60" cy="80" r="4.5" fill="#F5C77A" opacity="0.9"/>
-              <circle cx="60" cy="80" r="1.8" fill="#2A0E3F"/>
-              <!-- Cardinal lines -->
-              <line x1="60" y1="14" x2="60" y2="22" stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
-              <line x1="60" y1="138" x2="60" y2="146" stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
-              <line x1="4"  y1="80" x2="12" y2="80" stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
-              <line x1="108" y1="80" x2="116" y2="80" stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
-              <!-- Diagonal dots -->
-              <circle cx="22"  cy="38"  r="2.5" fill="#F5C77A" opacity="0.65"/>
-              <circle cx="98"  cy="38"  r="2.5" fill="#F5C77A" opacity="0.65"/>
-              <circle cx="22"  cy="122" r="2.5" fill="#F5C77A" opacity="0.65"/>
-              <circle cx="98"  cy="122" r="2.5" fill="#F5C77A" opacity="0.65"/>
-            </svg>
-          </div>
-          <div class="card-content">
-            <h3 class="card-title font-cinzel" data-i18n="journey.card2.title">Activate the Ritual</h3>
-            <p class="card-desc" data-i18n="journey.card2.desc">
-              Guided by sacred symbols, ancestral chants, and the elements, we open the portal.
-              The ritual activates a field of high vibrational energy aligned with your intention.
-            </p>
-            <div class="card-tags">
-              <span class="tag" data-i18n="journey.card2.tag1">Activation</span>
-              <span class="tag" data-i18n="journey.card2.tag2">Ceremony</span>
-              <span class="tag" data-i18n="journey.card2.tag3">Flow</span>
-            </div>
-          </div>
+    <!-- Step 2 -->
+    <article class="step-card reveal-up" style="--delay: 0.25s">
+      <div class="step-num font-cinzel">02</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 120 140" class="step-svg sigil-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="j2glow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%"   stop-color="#F5C77A" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <linearGradient id="j2gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"   stop-color="#F5C77A"/>
+              <stop offset="100%" stop-color="#FAE0A6"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="75" rx="56" ry="60" fill="url(#j2glow)"/>
+          <circle cx="60" cy="75" r="52" stroke="url(#j2gold)" stroke-width="1.2" fill="none" opacity="0.55"/>
+          <circle cx="60" cy="75" r="38" stroke="url(#j2gold)" stroke-width="0.9" fill="none" opacity="0.4"/>
+          <polygon points="60,18 93,75 27,75" stroke="url(#j2gold)" stroke-width="1.8" fill="rgba(245,199,122,0.07)"/>
+          <polygon points="60,132 93,75 27,75" stroke="url(#j2gold)" stroke-width="1.2" fill="rgba(245,199,122,0.05)" opacity="0.7"/>
+          <polygon points="60,28 88,73 32,73" stroke="url(#j2gold)" stroke-width="1" fill="rgba(245,199,122,0.04)" opacity="0.6"/>
+          <ellipse cx="60" cy="75" rx="12" ry="7" stroke="url(#j2gold)" stroke-width="1" fill="rgba(245,199,122,0.12)"/>
+          <circle cx="60" cy="75" r="4.5" fill="#F5C77A" opacity="0.9"/>
+          <circle cx="60" cy="75" r="1.8" fill="#2A0E3F"/>
+          <line x1="60" y1="12"  x2="60" y2="20"  stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
+          <line x1="60" y1="130" x2="60" y2="138" stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
+          <line x1="4"  y1="75"  x2="12" y2="75"  stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
+          <line x1="108" y1="75" x2="116" y2="75" stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
+          <circle cx="22"  cy="34"  r="2.5" fill="#F5C77A" opacity="0.65"/>
+          <circle cx="98"  cy="34"  r="2.5" fill="#F5C77A" opacity="0.65"/>
+          <circle cx="22"  cy="116" r="2.5" fill="#F5C77A" opacity="0.65"/>
+          <circle cx="98"  cy="116" r="2.5" fill="#F5C77A" opacity="0.65"/>
+        </svg>
+      </div>
+      <div class="step-body">
+        <h3 class="step-title font-cinzel" data-i18n="journey.card2.title">Activate the Ritual</h3>
+        <p class="step-desc" data-i18n="journey.card2.desc">
+          Guided by sacred symbols, ancestral chants, and the elements, we open the portal.
+          The ritual activates a field of high vibrational energy aligned with your intention.
+        </p>
+        <div class="step-tags">
+          <span class="tag" data-i18n="journey.card2.tag1">Activation</span>
+          <span class="tag" data-i18n="journey.card2.tag2">Ceremony</span>
+          <span class="tag" data-i18n="journey.card2.tag3">Flow</span>
         </div>
       </div>
+    </article>
 
-      <!-- Card 3 -->
-      <div class="journey-card card-3">
-        <div class="card-inner glass-card">
-          <div class="card-num font-cinzel">03</div>
-          <div class="card-visual">
-            <!-- Golden particles expanding -->
-            <svg viewBox="0 0 120 160" class="card-svg" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="j3glow" cx="50%" cy="50%" r="55%">
-                  <stop offset="0%"   stop-color="#C084FC" stop-opacity="0.35"/>
-                  <stop offset="100%" stop-color="transparent"/>
-                </radialGradient>
-              </defs>
-              <ellipse cx="60" cy="80" rx="58" ry="74" fill="url(#j3glow)"/>
-              <!-- Center burst -->
-              <circle cx="60" cy="80" r="16" fill="rgba(192,132,252,0.2)"/>
-              <circle cx="60" cy="80" r="10" fill="rgba(192,132,252,0.35)"/>
-              <circle cx="60" cy="80" r="5"  fill="#C084FC" opacity="0.9"/>
-              <!-- Expanding lines (rays) -->
-              <g stroke="#C084FC" stroke-width="1.2" opacity="0.65">
-                <line x1="60" y1="64" x2="60" y2="48"/>
-                <line x1="60" y1="96" x2="60" y2="112"/>
-                <line x1="44" y1="80" x2="28" y2="80"/>
-                <line x1="76" y1="80" x2="92" y2="80"/>
-                <line x1="48.8" y1="68.8" x2="38" y2="58"/>
-                <line x1="71.2" y1="68.8" x2="82" y2="58"/>
-                <line x1="48.8" y1="91.2" x2="38" y2="102"/>
-                <line x1="71.2" y1="91.2" x2="82" y2="102"/>
-              </g>
-              <!-- Orbiting dots -->
-              <circle cx="60"  cy="44"  r="4" fill="#F5C77A" opacity="0.9"/>
-              <circle cx="60"  cy="116" r="4" fill="#F5C77A" opacity="0.9"/>
-              <circle cx="24"  cy="80"  r="4" fill="#F472B6"  opacity="0.85"/>
-              <circle cx="96"  cy="80"  r="4" fill="#F472B6"  opacity="0.85"/>
-              <circle cx="36"  cy="54"  r="3" fill="#C084FC"  opacity="0.8"/>
-              <circle cx="84"  cy="54"  r="3" fill="#C084FC"  opacity="0.8"/>
-              <circle cx="36"  cy="106" r="3" fill="#C084FC"  opacity="0.8"/>
-              <circle cx="84"  cy="106" r="3" fill="#C084FC"  opacity="0.8"/>
-              <!-- Outer sparkles -->
-              <path d="M60  16 L61.5 21 L67 22.5 L61.5 24 L60 29 L58.5 24 L53 22.5 L58.5 21Z" fill="#FDF4FF" opacity="0.85"/>
-              <path d="M16  80 L17.5 84 L22 85.5 L17.5 87 L16 91 L14.5 87 L10 85.5 L14.5 84Z"  fill="#F5C77A"  opacity="0.8"/>
-              <path d="M104 80 L105.5 84 L110 85.5 L105.5 87 L104 91 L102.5 87 L98 85.5 L102.5 84Z" fill="#F5C77A" opacity="0.8"/>
-            </svg>
-          </div>
-          <div class="card-content">
-            <h3 class="card-title font-cinzel" data-i18n="journey.card3.title">Manifest Alignment</h3>
-            <p class="card-desc" data-i18n="journey.card3.desc">
-              The energy moves. What was blocked is now flowing. Carrying the frequency of your ritual,
-              you return to daily life as a more aligned, expanded, and luminous version of yourself.
-            </p>
-            <div class="card-tags">
-              <span class="tag" data-i18n="journey.card3.tag1">Manifestation</span>
-              <span class="tag" data-i18n="journey.card3.tag2">Expansion</span>
-              <span class="tag" data-i18n="journey.card3.tag3">Integration</span>
-            </div>
-          </div>
+    <!-- Step 3 -->
+    <article class="step-card reveal-up" style="--delay: 0.4s">
+      <div class="step-num font-cinzel">03</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 120 140" class="step-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="j3glow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%"   stop-color="#C084FC" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="60" cy="75" rx="58" ry="62" fill="url(#j3glow)"/>
+          <circle cx="60" cy="75" r="16" fill="rgba(192,132,252,0.2)"/>
+          <circle cx="60" cy="75" r="10" fill="rgba(192,132,252,0.35)"/>
+          <circle cx="60" cy="75" r="5"  fill="#C084FC" opacity="0.9"/>
+          <g stroke="#C084FC" stroke-width="1.2" opacity="0.65">
+            <line x1="60" y1="59"  x2="60" y2="43"/>
+            <line x1="60" y1="91"  x2="60" y2="107"/>
+            <line x1="44" y1="75"  x2="28" y2="75"/>
+            <line x1="76" y1="75"  x2="92" y2="75"/>
+            <line x1="48.8" y1="63.8" x2="38" y2="53"/>
+            <line x1="71.2" y1="63.8" x2="82" y2="53"/>
+            <line x1="48.8" y1="86.2" x2="38" y2="97"/>
+            <line x1="71.2" y1="86.2" x2="82" y2="97"/>
+          </g>
+          <circle cx="60"  cy="39"  r="4" fill="#F5C77A" opacity="0.9"/>
+          <circle cx="60"  cy="111" r="4" fill="#F5C77A" opacity="0.9"/>
+          <circle cx="24"  cy="75"  r="4" fill="#F472B6"  opacity="0.85"/>
+          <circle cx="96"  cy="75"  r="4" fill="#F472B6"  opacity="0.85"/>
+          <circle cx="36"  cy="49"  r="3" fill="#C084FC"  opacity="0.8"/>
+          <circle cx="84"  cy="49"  r="3" fill="#C084FC"  opacity="0.8"/>
+          <circle cx="36"  cy="101" r="3" fill="#C084FC"  opacity="0.8"/>
+          <circle cx="84"  cy="101" r="3" fill="#C084FC"  opacity="0.8"/>
+          <path d="M60  11 L61.5 16 L67 17.5 L61.5 19 L60 24 L58.5 19 L53 17.5 L58.5 16Z" fill="#FDF4FF" opacity="0.85"/>
+          <path d="M16  75 L17.5 79 L22 80.5 L17.5 82 L16 86 L14.5 82 L10 80.5 L14.5 79Z"  fill="#F5C77A" opacity="0.8"/>
+          <path d="M104 75 L105.5 79 L110 80.5 L105.5 82 L104 86 L102.5 82 L98 80.5 L102.5 79Z" fill="#F5C77A" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="step-body">
+        <h3 class="step-title font-cinzel" data-i18n="journey.card3.title">Manifest Alignment</h3>
+        <p class="step-desc" data-i18n="journey.card3.desc">
+          The energy moves. What was blocked is now flowing. Carrying the frequency of your ritual,
+          you return to daily life as a more aligned, expanded, and luminous version of yourself.
+        </p>
+        <div class="step-tags">
+          <span class="tag" data-i18n="journey.card3.tag1">Manifestation</span>
+          <span class="tag" data-i18n="journey.card3.tag2">Expansion</span>
+          <span class="tag" data-i18n="journey.card3.tag3">Integration</span>
         </div>
       </div>
+    </article>
 
-    </div><!-- /card-stack -->
-  </div><!-- /journey-sticky -->
+  </div><!-- /steps-grid -->
 </section>
 
 <script>
@@ -195,187 +172,228 @@
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
 
-  const wrapper = document.querySelector('.journey-wrapper')!;
-
-  // Card 2 enters while card 1 recedes — at ~30-55% of wrapper scroll
-  const tl1 = gsap.timeline({
-    scrollTrigger: {
-      trigger: wrapper,
-      start: '30% top',
-      end:   '55% top',
-      scrub: 1.8,
-    },
+  // Fade-up animation for each element with .reveal-up
+  document.querySelectorAll<HTMLElement>('.reveal-up').forEach((el) => {
+    const delay = parseFloat(el.style.getPropertyValue('--delay') || '0');
+    gsap.from(el, {
+      y: 48,
+      opacity: 0,
+      duration: 0.9,
+      delay,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+      },
+    });
   });
-  tl1
-    .fromTo('.card-2', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0)
-    .to('.card-1',     { scale: 0.93, filter: 'blur(11px)', opacity: 0.45 },       0);
-
-  // Card 3 enters while card 2 recedes — at ~62-87% of wrapper scroll
-  const tl2 = gsap.timeline({
-    scrollTrigger: {
-      trigger: wrapper,
-      start: '62% top',
-      end:   '87% top',
-      scrub: 1.8,
-    },
-  });
-  tl2
-    .fromTo('.card-3', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0)
-    .to('.card-2',     { scale: 0.93, filter: 'blur(11px)', opacity: 0.45 },       0);
 </script>
 
 <style>
-  .journey-wrapper {
-    height: 300vh;
-    position: relative;
+  /* ── Section ── */
+  .journey-section {
     background: linear-gradient(180deg, #3B1A5A 0%, #2A0E3F 100%);
-  }
-
-  .journey-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
+    padding: 7rem 1.5rem 8rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 5rem 1.5rem 2rem;
-    overflow: hidden;
-    gap: 1.5rem;
+    gap: 4rem;
   }
 
+  /* ── Header ── */
   .journey-header {
     text-align: center;
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
-    z-index: 10;
-    position: relative;
   }
 
   .journey-title {
     margin: 0;
-    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    font-size: clamp(1.7rem, 3.5vw, 2.6rem);
     font-weight: 600;
     color: #FDF4FF;
     letter-spacing: 0.04em;
     text-shadow: 0 0 40px rgba(192,132,252,0.4);
   }
 
-  /* Card stack */
-  .card-stack {
+  /* ── Steps grid ── */
+  .steps-grid {
     position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
     width: 100%;
-    max-width: 880px;
-    height: 62vh;
+    max-width: 1100px;
+    align-items: start;
   }
 
-  /* Individual journey cards */
-  .journey-card {
+  /* ── Connector line (decorative, desktop only) ── */
+  .steps-connector {
     position: absolute;
-    inset: 0;
+    top: 88px; /* aligns with center of icon circle */
+    left: calc(16.66% + 1rem);
+    right: calc(16.66% + 1rem);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .connector-line {
+    height: 1px;
+    background: linear-gradient(90deg,
+      rgba(192,132,252,0.15),
+      rgba(245,199,122,0.4) 50%,
+      rgba(192,132,252,0.15)
+    );
+  }
+
+  .connector-dot {
+    position: absolute;
+    top: -4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #F5C77A;
+    box-shadow: 0 0 12px rgba(245,199,122,0.7);
+  }
+
+  .dot-1 { left: 0; transform: translateX(-50%); }
+  .dot-2 { left: 50%; transform: translateX(-50%); }
+  .dot-3 { right: 0; transform: translateX(50%); }
+
+  /* ── Step card ── */
+  .step-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    padding: 2.25rem 1.75rem 2rem;
+    border-radius: 1.25rem;
+    background: rgba(59,26,90,0.5);
+    border: 1px solid rgba(192,132,252,0.15);
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .step-card:hover {
+    border-color: rgba(245,199,122,0.3);
+    box-shadow: 0 0 40px rgba(192,132,252,0.12);
+  }
+
+  /* Step number (large decorative bg text) */
+  .step-num {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: rgba(192,132,252,0.1);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Icon container */
+  .step-icon {
+    width: 120px;
+    height: 120px;
     display: flex;
     align-items: center;
     justify-content: center;
-    will-change: transform, opacity, filter;
+    flex-shrink: 0;
   }
 
-  .card-2, .card-3 {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-
-  .card-inner {
-    display: grid;
-    grid-template-columns: 130px 1fr;
-    grid-template-rows: auto 1fr;
-    gap: 0 2.5rem;
-    padding: 2.5rem 3rem;
+  .step-svg {
     width: 100%;
     height: 100%;
-    align-items: start;
-    background: rgba(59,26,90,0.55);
+    filter: drop-shadow(0 0 18px rgba(192,132,252,0.35));
   }
 
-  .card-num {
-    grid-row: 1 / 3;
-    font-size: clamp(4rem, 8vw, 7rem);
-    font-weight: 700;
-    color: rgba(192,132,252,0.18);
-    line-height: 1;
-    align-self: center;
-    letter-spacing: -0.02em;
+  .sigil-svg {
+    animation: sigil-glow 3.5s ease-in-out infinite;
   }
 
-  .card-visual {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    align-self: center;
-    position: absolute;
-    right: 3rem;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  .card-svg {
-    width: 110px;
-    height: 110px;
-    filter: drop-shadow(0 0 20px rgba(192,132,252,0.4));
-  }
-
-  .sigil-card-svg { animation: sigil-glow 3.5s ease-in-out infinite; }
-
-  .card-content {
+  /* Card body */
+  .step-body {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding-right: 140px;
+    gap: 0.85rem;
+    align-items: center;
   }
 
-  .card-title {
+  .step-title {
     margin: 0;
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
     font-weight: 600;
     color: #FDF4FF;
     letter-spacing: 0.04em;
   }
 
-  .card-desc {
+  .step-desc {
     margin: 0;
-    font-size: clamp(0.85rem, 1.4vw, 1rem);
+    font-size: clamp(0.82rem, 1.1vw, 0.95rem);
     line-height: 1.75;
-    color: rgba(253,244,255,0.68);
+    color: rgba(253,244,255,0.65);
     font-weight: 300;
-    max-width: 480px;
   }
 
-  .card-tags {
+  .step-tags {
     display: flex;
-    gap: 0.6rem;
+    gap: 0.5rem;
     flex-wrap: wrap;
+    justify-content: center;
     margin-top: 0.25rem;
   }
 
   .tag {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 0.35rem 0.9rem;
+    padding: 0.3rem 0.8rem;
     border-radius: 100px;
     border: 1px solid rgba(192,132,252,0.3);
     color: rgba(192,132,252,0.9);
     background: rgba(192,132,252,0.08);
   }
 
-  @media (max-width: 700px) {
-    .card-inner {
+  /* ── Animations ── */
+  @keyframes sigil-glow {
+    0%, 100% { filter: drop-shadow(0 0 18px rgba(192,132,252,0.35)); }
+    50%       { filter: drop-shadow(0 0 28px rgba(245,199,122,0.5)); }
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.85; }
+  }
+
+  .flame-path { animation: flicker 2.2s ease-in-out infinite; }
+  .sparkle    { animation: flicker 1.8s ease-in-out infinite alternate; }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .steps-grid {
       grid-template-columns: 1fr;
-      padding: 2rem 1.75rem;
+      max-width: 520px;
     }
-    .card-num { display: none; }
-    .card-content { padding-right: 0; }
-    .card-visual { display: none; }
+    .steps-connector { display: none; }
+    .step-card { text-align: left; flex-direction: row; align-items: flex-start; gap: 1.5rem; }
+    .step-icon { width: 90px; height: 90px; flex-shrink: 0; }
+    .step-body { align-items: flex-start; }
+    .step-tags { justify-content: flex-start; }
+    .step-num { top: 0.75rem; right: 1rem; font-size: 3rem; }
+  }
+
+  @media (max-width: 520px) {
+    .journey-section { padding: 5rem 1rem 6rem; }
+    .step-card { flex-direction: column; align-items: center; text-align: center; }
+    .step-body { align-items: center; }
+    .step-tags { justify-content: center; }
   }
 </style>
