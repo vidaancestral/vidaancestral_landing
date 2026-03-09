@@ -1,0 +1,270 @@
+---
+
+---
+
+<section id="book" class="final-cta-section">
+  <!-- Radial cosmic glow -->
+  <div class="cta-glow cta-glow-center"></div>
+  <div class="cta-glow cta-glow-top"></div>
+
+  <!-- Floating sparkles -->
+  <div class="cta-sparkles" aria-hidden="true">
+    <span class="sp sp-1">✦</span>
+    <span class="sp sp-2">✦</span>
+    <span class="sp sp-3">✦</span>
+    <span class="sp sp-4">◆</span>
+    <span class="sp sp-5">✦</span>
+    <span class="sp sp-6">◆</span>
+  </div>
+
+  <div class="cta-inner">
+    <!-- Small overline -->
+    <p class="section-overline cta-overline" id="cta-overline" data-i18n="finalCta.overline">
+      ✦ &nbsp; One Last Invitation &nbsp; ✦
+    </p>
+
+    <!-- Big headline (two translated spans to keep the pink class on line 2) -->
+    <h2 class="cta-headline font-cinzel text-glow-lavender" id="cta-headline">
+      <span data-i18n="finalCta.headline1">Your energy</span><br/>
+      <span class="cta-headline-pink text-glow-pink" data-i18n="finalCta.headline2">brought you here.</span>
+    </h2>
+
+    <!-- Subtext -->
+    <p class="cta-sub font-cormorant" id="cta-sub" data-i18n="finalCta.sub">Trust it.</p>
+
+    <!-- CTA Button -->
+    <a href="#contact" class="cta-btn" id="cta-btn">
+      <span class="cta-btn-glow"></span>
+      <span class="cta-btn-text" data-i18n="finalCta.btn">Book Your Session</span>
+    </a>
+
+    <!-- Soft reassurance -->
+    <p class="cta-footnote" id="cta-footnote" data-i18n="finalCta.footnote">
+      No prior experience required. Only your open heart.
+    </p>
+  </div>
+</section>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from(
+    ["#cta-overline", "#cta-headline", "#cta-sub", "#cta-btn", "#cta-footnote"],
+    {
+      y: 40,
+      opacity: 0,
+      duration: 1.2,
+      stagger: 0.2,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".final-cta-section",
+        start: "top 70%",
+      },
+    },
+  );
+</script>
+
+<style>
+  .final-cta-section {
+    position: relative;
+    padding: 10rem 1.5rem;
+    background: radial-gradient(
+      ellipse 70% 60% at 50% 45%,
+      #3b1a5a 0%,
+      #2a0e3f 55%,
+      #150826 100%
+    );
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Glows */
+  .cta-glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cta-glow-center {
+    width: 700px;
+    height: 700px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      ellipse,
+      rgba(192, 132, 252, 0.14) 0%,
+      transparent 65%
+    );
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  .cta-glow-top {
+    width: 500px;
+    height: 300px;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+      ellipse,
+      rgba(244, 114, 182, 0.1) 0%,
+      transparent 70%
+    );
+    animation: breathe 8s ease-in-out infinite reverse;
+  }
+
+  /* Sparkles */
+  .cta-sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .sp {
+    position: absolute;
+    font-size: 1rem;
+    color: #f5c77a;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    opacity: 0.7;
+  }
+
+  .sp-1 {
+    top: 15%;
+    left: 10%;
+    --dur: 2.8s;
+    --delay: 0s;
+    font-size: 1.4rem;
+  }
+  .sp-2 {
+    top: 20%;
+    right: 12%;
+    --dur: 3.5s;
+    --delay: 0.6s;
+    color: #c084fc;
+  }
+  .sp-3 {
+    top: 72%;
+    left: 8%;
+    --dur: 4s;
+    --delay: 1.2s;
+    color: #f472b6;
+  }
+  .sp-4 {
+    top: 68%;
+    right: 10%;
+    --dur: 3.2s;
+    --delay: 0.4s;
+    font-size: 0.8rem;
+    color: #c084fc;
+  }
+  .sp-5 {
+    top: 40%;
+    left: 4%;
+    --dur: 2.5s;
+    --delay: 1.8s;
+    font-size: 0.7rem;
+  }
+  .sp-6 {
+    top: 42%;
+    right: 5%;
+    --dur: 3.8s;
+    --delay: 1s;
+    font-size: 0.75rem;
+  }
+
+  /* Content */
+  .cta-inner {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.75rem;
+    max-width: 720px;
+  }
+
+  .cta-overline {
+    margin: 0;
+  }
+
+  .cta-headline {
+    margin: 0;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 700;
+    color: #fdf4ff;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+
+  .cta-headline-pink {
+    color: #f472b6;
+    display: block;
+  }
+
+  .cta-sub {
+    margin: 0;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-style: italic;
+    font-weight: 400;
+    color: rgba(253, 244, 255, 0.7);
+    letter-spacing: 0.06em;
+  }
+
+  /* CTA Button */
+  .cta-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.1rem 3rem;
+    border-radius: 100px;
+    background: linear-gradient(135deg, #f5c77a, #f0b060);
+    color: #2a0e3f;
+    font-family: "Cinzel", serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: transform 0.3s ease;
+    animation: gold-pulse 3s ease-in-out infinite;
+    overflow: hidden;
+    margin-top: 0.5rem;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+  }
+
+  .cta-btn-glow {
+    position: absolute;
+    inset: -2px;
+    border-radius: 100px;
+    background: linear-gradient(
+      135deg,
+      rgba(245, 199, 122, 0.6),
+      rgba(244, 114, 182, 0.4)
+    );
+    z-index: -1;
+    filter: blur(12px);
+    animation: gold-pulse 3s ease-in-out infinite;
+  }
+
+  .cta-btn-text {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-footnote {
+    margin: 0;
+    font-size: 0.78rem;
+    color: rgba(253, 244, 255, 0.4);
+    letter-spacing: 0.04em;
+    font-style: italic;
+  }
+</style>

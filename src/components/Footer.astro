@@ -1,0 +1,317 @@
+---
+const navLinks = [
+  { label: 'Home',       href: '#home',     key: 'footer.nav.home'     },
+  { label: 'Rituals',    href: '#rituals',  key: 'footer.nav.rituals'  },
+  { label: 'Readings',   href: '#readings', key: 'footer.nav.readings' },
+  { label: 'Shop',       href: '#shop',     key: 'footer.nav.shop'     },
+  { label: 'Contact',    href: '#contact',  key: 'footer.nav.contact'  },
+];
+
+const socials = [
+  {
+    name: 'Instagram',
+    href: '#',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
+  },
+  {
+    name: 'TikTok',
+    href: '#',
+    icon: `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>`,
+  },
+  {
+    name: 'Facebook',
+    href: '#',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`,
+  },
+  {
+    name: 'WhatsApp',
+    href: '#',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L9 10.9a16 16 0 0 0 6 6l1.5-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7A2 2 0 0 1 22 17.9z"/></svg>`,
+  },
+];
+---
+
+<footer id="contact" class="footer">
+  <!-- Rounded top border -->
+  <div class="footer-curve" aria-hidden="true"></div>
+
+  <div class="footer-main">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">
+        <svg viewBox="0 0 32 32" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+          <!-- Eye of providence -->
+          <polygon points="16,2 30,26 2,26" stroke="#F5C77A" stroke-width="1.4" fill="rgba(245,199,122,0.08)"/>
+          <polygon points="16,8 26,26 6,26"  stroke="#C084FC" stroke-width="0.8" fill="rgba(192,132,252,0.06)" opacity="0.6"/>
+          <ellipse cx="16" cy="19" rx="6" ry="4" stroke="#F5C77A" stroke-width="1" fill="rgba(245,199,122,0.1)"/>
+          <circle cx="16" cy="19" r="2.5" fill="#F5C77A" opacity="0.9"/>
+          <circle cx="16" cy="19" r="1" fill="#2A0E3F"/>
+        </svg>
+        <span class="footer-logo-text font-cinzel">Vida Ancestral</span>
+      </a>
+      <p class="footer-tagline font-cormorant" data-i18n="footer.tagline">
+        Eternal Wisdom. Present Energy.
+      </p>
+      <!-- Social icons -->
+      <div class="footer-socials">
+        {socials.map((s) => (
+          <a href={s.href} class="social-icon" aria-label={s.name} set:html={s.icon} />
+        ))}
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <p class="footer-nav-title section-overline" data-i18n="footer.navigate">Navigate</p>
+      <ul>
+        {navLinks.map((l) => (
+          <li><a href={l.href} data-i18n={l.key}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Services quick list -->
+    <div class="footer-services">
+      <p class="footer-nav-title section-overline" data-i18n="footer.offerings">Offerings</p>
+      <ul>
+        <li><a href="#rituals" data-i18n="footer.svc.rituals">Personalized Rituals</a></li>
+        <li><a href="#rituals" data-i18n="footer.svc.riego">Energy Irrigations</a></li>
+        <li><a href="#rituals" data-i18n="footer.svc.esoteric">Esoteric Products</a></li>
+        <li><a href="#rituals" data-i18n="footer.svc.baths">Spiritual Baths</a></li>
+        <li><a href="#rituals" data-i18n="footer.svc.essences">Energy Essences</a></li>
+        <li><a href="#rituals" data-i18n="footer.svc.tarot">Tarot Reading</a></li>
+        <li><a href="#rituals" data-i18n="footer.svc.channeling">Spiritual Channeling</a></li>
+        <li><a href="#rituals" data-i18n="footer.svc.religious">Religious Products</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact info -->
+    <div class="footer-contact">
+      <p class="footer-nav-title section-overline" data-i18n="footer.connect">Connect</p>
+      <p class="contact-item">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 5h15M2.5 10h15M2.5 15h10"/></svg>
+        hello@vidaancestral.com
+      </p>
+      <p class="contact-item">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l3 3"/></svg>
+        <span data-i18n="footer.hours">Mon – Sat · 9am – 7pm</span>
+      </p>
+      <a href="#book" class="footer-cta" data-i18n="footer.bookBtn">
+        Book a Session →
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy" data-i18n="footer.copy">
+        © 2026 Vida Ancestral — All rights reserved.
+      </p>
+      <div class="footer-bottom-links">
+        <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="#" data-i18n="footer.terms">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    background: linear-gradient(180deg, #2A0E3F 0%, #150826 100%);
+    overflow: hidden;
+  }
+
+  .footer-curve {
+    height: 4rem;
+    background: #2A0E3F;
+    border-radius: 3rem 3rem 0 0;
+    margin-top: -3.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
+    gap: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Brand */
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+  }
+
+  .footer-logo-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #FDF4FF;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-tagline {
+    margin: 0;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(253,244,255,0.55);
+  }
+
+  /* Socials */
+  .footer-socials {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(59,26,90,0.5);
+    border: 1px solid rgba(192,132,252,0.2);
+    color: rgba(253,244,255,0.65);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .social-icon:hover {
+    color: #C084FC;
+    border-color: rgba(192,132,252,0.5);
+    box-shadow: 0 0 22px rgba(192,132,252,0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Nav / Services */
+  .footer-nav,
+  .footer-services,
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-nav-title {
+    margin: 0 0 0.25rem;
+  }
+
+  .footer-nav ul,
+  .footer-services ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-nav a,
+  .footer-services a {
+    font-size: 0.88rem;
+    color: rgba(253,244,255,0.62);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 300;
+  }
+
+  .footer-nav a:hover,
+  .footer-services a:hover { color: #C084FC; }
+
+  /* Contact */
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.85rem;
+    color: rgba(253,244,255,0.6);
+    font-weight: 300;
+  }
+
+  .footer-cta {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #F5C77A;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .footer-cta:hover { opacity: 0.75; transform: translateX(3px); }
+
+  /* Bottom bar */
+  .footer-bottom {
+    border-top: 1px solid rgba(192,132,252,0.1);
+    padding: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-bottom-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .footer-copy {
+    margin: 0;
+    font-size: 0.72rem;
+    color: rgba(253,244,255,0.35);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    font-size: 0.72rem;
+    color: rgba(253,244,255,0.35);
+  }
+
+  .footer-bottom-links a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-bottom-links a:hover { color: rgba(253,244,255,0.65); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .footer-main {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 520px) {
+    .footer-main { grid-template-columns: 1fr; }
+    .footer-bottom-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>

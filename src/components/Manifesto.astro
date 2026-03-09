@@ -1,0 +1,253 @@
+---
+---
+
+<section class="manifesto-section">
+  <!-- Large ambient glows -->
+  <div class="mglow mglow-left"></div>
+  <div class="mglow mglow-right"></div>
+
+  <div class="manifesto-inner">
+    <!-- Split statement -->
+    <div class="manifesto-split">
+      <div class="manifesto-left">
+        <span class="m-label section-overline" data-i18n="manifesto.overline">✦ &nbsp; The Truth &nbsp; ✦</span>
+        <h2 class="m-phrase font-cinzel text-glow-lavender" data-i18n="manifesto.phrase">
+          Energy<br/>never lies.
+        </h2>
+      </div>
+
+      <div class="m-divider">
+        <svg viewBox="0 0 40 200" class="m-divider-svg" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="0"   x2="20" y2="200" stroke="rgba(192,132,252,0.3)" stroke-width="1"/>
+          <circle cx="20" cy="100" r="4" fill="#C084FC" opacity="0.7"/>
+          <circle cx="20" cy="80"  r="2" fill="#F472B6" opacity="0.5"/>
+          <circle cx="20" cy="120" r="2" fill="#F5C77A"  opacity="0.5"/>
+        </svg>
+      </div>
+
+      <div class="manifesto-right">
+        <p class="m-response font-cormorant" data-i18n="manifesto.response">
+          &ldquo;You only need to learn<br/><em>how to listen.</em>&rdquo;
+        </p>
+      </div>
+    </div>
+
+    <!-- Three pillars -->
+    <div class="manifesto-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+            <circle cx="20" cy="20" r="18" stroke="#C084FC" stroke-width="1.2" fill="none" opacity="0.7"/>
+            <polygon points="20,6 24,17 36,17 26,24 30,35 20,28 10,35 14,24 4,17 16,17" fill="#C084FC" opacity="0.8"/>
+          </svg>
+        </div>
+        <h4 class="pillar-title font-cinzel" data-i18n="manifesto.pillar1.title">Authentic Guidance</h4>
+        <p class="pillar-text" data-i18n="manifesto.pillar1.text">Rooted in ancestral tradition. Every reading and ritual is offered with integrity and sacred intention.</p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+            <circle cx="20" cy="20" r="18" stroke="#F472B6" stroke-width="1.2" fill="none" opacity="0.7"/>
+            <path d="M20 8 C16 14 12 20 20 28 C28 20 24 14 20 8Z" fill="#F472B6" opacity="0.82"/>
+            <path d="M20 14 C18 18 16 22 20 26 C24 22 22 18 20 14Z" fill="#FDF4FF" opacity="0.6"/>
+          </svg>
+        </div>
+        <h4 class="pillar-title font-cinzel" data-i18n="manifesto.pillar2.title">Conscious Practice</h4>
+        <p class="pillar-text" data-i18n="manifesto.pillar2.text">We don't perform rituals for show. We co-create them with you — aligned to the cycles of your energy.</p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+            <circle cx="20" cy="20" r="18" stroke="#F5C77A" stroke-width="1.2" fill="none" opacity="0.7"/>
+            <path d="M20 8 C14 8 8 14 8 20 C8 26 14 32 20 32 C26 32 32 26 32 20 C32 14 26 8 20 8Z" stroke="#F5C77A" stroke-width="0.8" fill="none" opacity="0.5"/>
+            <circle cx="20" cy="20" r="4" fill="#F5C77A" opacity="0.9"/>
+            <circle cx="20" cy="20" r="1.5" fill="#2A0E3F"/>
+            <!-- Rays -->
+            <line x1="20" y1="10" x2="20" y2="13" stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
+            <line x1="20" y1="27" x2="20" y2="30" stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
+            <line x1="10" y1="20" x2="13" y2="20" stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
+            <line x1="27" y1="20" x2="30" y2="20" stroke="#F5C77A" stroke-width="1.2" opacity="0.7"/>
+          </svg>
+        </div>
+        <h4 class="pillar-title font-cinzel" data-i18n="manifesto.pillar3.title">Soul Alignment</h4>
+        <p class="pillar-text" data-i18n="manifesto.pillar3.text">Deep integration of the spiritual with the everyday. We walk with you toward your most aligned self.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from('.manifesto-left', {
+    x: -55,
+    opacity: 0,
+    duration: 1.3,
+    ease: 'power2.out',
+    scrollTrigger: { trigger: '.manifesto-split', start: 'top 72%' },
+  });
+
+  gsap.from('.manifesto-right', {
+    x: 55,
+    opacity: 0,
+    duration: 1.3,
+    ease: 'power2.out',
+    scrollTrigger: { trigger: '.manifesto-split', start: 'top 72%' },
+  });
+
+  gsap.from('.pillar', {
+    y: 45,
+    opacity: 0,
+    duration: 1,
+    stagger: 0.2,
+    ease: 'power2.out',
+    scrollTrigger: { trigger: '.manifesto-pillars', start: 'top 78%' },
+  });
+</script>
+
+<style>
+  .manifesto-section {
+    position: relative;
+    padding: 9rem 1.5rem;
+    background: linear-gradient(180deg, #1E0A30 0%, #2A0E3F 40%, #3B1A5A 100%);
+    overflow: hidden;
+  }
+
+  .mglow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .mglow-left {
+    top: 0; left: -200px;
+    background: radial-gradient(ellipse, rgba(192,132,252,0.1) 0%, transparent 70%);
+  }
+
+  .mglow-right {
+    bottom: 0; right: -200px;
+    background: radial-gradient(ellipse, rgba(244,114,182,0.09) 0%, transparent 70%);
+  }
+
+  .manifesto-inner {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+  }
+
+  /* Split */
+  .manifesto-split {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .manifesto-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    text-align: right;
+  }
+
+  .m-phrase {
+    margin: 0;
+    font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: #FDF4FF;
+  }
+
+  .m-label { display: block; }
+
+  .m-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .m-divider-svg { height: 160px; width: 40px; }
+
+  .manifesto-right {
+    display: flex;
+    align-items: center;
+  }
+
+  .m-response {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    font-weight: 400;
+    line-height: 1.4;
+    color: rgba(253,244,255,0.78);
+  }
+
+  .m-response em {
+    color: #C084FC;
+    font-style: italic;
+    font-size: 1.1em;
+  }
+
+  /* Pillars */
+  .manifesto-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .pillar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid rgba(192,132,252,0.2);
+  }
+
+  .pillar-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(59,26,90,0.5);
+    border: 1px solid rgba(192,132,252,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pillar-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #FDF4FF;
+    letter-spacing: 0.06em;
+  }
+
+  .pillar-text {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(253,244,255,0.6);
+    font-weight: 300;
+  }
+
+  @media (max-width: 768px) {
+    .manifesto-split {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .manifesto-left { text-align: center; }
+    .m-divider { display: none; }
+    .manifesto-pillars { grid-template-columns: 1fr; }
+  }
+</style>

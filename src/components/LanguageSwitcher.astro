@@ -1,0 +1,92 @@
+---
+---
+
+<div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language selector">
+  <button class="lang-btn" data-lang="en" aria-label="Switch to English">EN</button>
+  <span class="lang-sep" aria-hidden="true">·</span>
+  <button class="lang-btn" data-lang="es" aria-label="Cambiar a Español">ES</button>
+</div>
+
+<script>
+  import { applyTranslations, detectLang, SUPPORTED_LANGS } from '../i18n/translations';
+  import type { Lang } from '../i18n/translations';
+
+  const switcher  = document.getElementById('lang-switcher')!;
+  const buttons   = switcher.querySelectorAll<HTMLButtonElement>('.lang-btn');
+
+  function setActive(lang: Lang) {
+    buttons.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+    });
+  }
+
+  // Init with current language
+  const initial = detectLang();
+  setActive(initial);
+
+  // Button clicks
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang as Lang;
+      if (!SUPPORTED_LANGS.includes(lang)) return;
+
+      // Fade out → apply → fade in
+      document.body.classList.add('lang-transitioning');
+      setTimeout(() => {
+        applyTranslations(lang);
+        setActive(lang);
+        document.body.classList.remove('lang-transitioning');
+      }, 160);
+    });
+  });
+
+  // Sync when language changes from elsewhere
+  window.addEventListener('vida:lang', (e) => {
+    setActive((e as CustomEvent<Lang>).detail);
+  });
+</script>
+
+<style>
+  .lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: rgba(59, 26, 90, 0.5);
+    border: 1px solid rgba(192, 132, 252, 0.2);
+    border-radius: 100px;
+    padding: 0.3rem 0.6rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .lang-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: rgba(253, 244, 255, 0.5);
+    padding: 0.2rem 0.45rem;
+    border-radius: 100px;
+    transition: color 0.25s ease, background 0.25s ease;
+    line-height: 1;
+  }
+
+  .lang-btn:hover {
+    color: rgba(253, 244, 255, 0.85);
+  }
+
+  .lang-btn.active {
+    color: #FDF4FF;
+    background: rgba(192, 132, 252, 0.25);
+  }
+
+  .lang-sep {
+    color: rgba(192, 132, 252, 0.35);
+    font-size: 0.7rem;
+    pointer-events: none;
+    user-select: none;
+  }
+</style>

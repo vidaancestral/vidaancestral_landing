@@ -1,23 +1,82 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Vida Ancestral — Esoteria | Spiritual Guidance & Ancestral Wisdom',
+  description = 'Awaken your energy through ancestral wisdom. Tarot readings, energy cleansing, spiritual protection, and crystal guidance.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2A0E3F" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Early language detection — runs synchronously before first paint.
+      Sets data-lang on <html> so CSS can act on it immediately if needed.
+    -->
+    <script is:inline>
+      (function () {
+        var supported = ['en', 'es'];
+        var stored    = localStorage.getItem('vida-lang');
+        var browser   = (navigator.language || '').slice(0, 2).toLowerCase();
+        var lang      = supported.indexOf(stored) !== -1
+                          ? stored
+                          : supported.indexOf(browser) !== -1
+                            ? browser
+                            : 'en';
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute('data-lang', lang);
+        window.__vida_lang = lang;
+      })();
+    </script>
+
+    <title>{title}</title>
+
+    <style>
+      /* Smooth text transition on language switch */
+      [data-i18n] {
+        transition: opacity 0.15s ease;
+      }
+      body.lang-transitioning [data-i18n] {
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <slot />
+
+    <!--
+      Global i18n bootstrap — applies translations after DOM is ready.
+      Runs once on page load using the language detected above.
+    -->
+    <script>
+      import { applyTranslations } from '../i18n/translations';
+      import type { Lang } from '../i18n/translations';
+
+      const lang = (document.documentElement.getAttribute('data-lang') ?? 'en') as Lang;
+      // Only apply if non-English; English is already the server-rendered default
+      if (lang !== 'en') {
+        applyTranslations(lang);
+      }
+    </script>
+  </body>
+</html>

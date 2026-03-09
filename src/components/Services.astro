@@ -1,0 +1,473 @@
+---
+const services = [
+  {
+    id: 'rituals',
+    title: 'Personalized Rituals',
+    description: 'Rituals crafted exclusively for you. Sacred ceremonies aligned with your intention, your moment, and your energy.',
+    cta: 'Book a Ritual',
+    icon: 'cauldron',
+    color: '#C084FC',
+  },
+  {
+    id: 'riego',
+    title: 'Energy Irrigations',
+    description: 'Purify and renew your energetic field with sacred plant-based cleansings that restore your natural luminous flow.',
+    cta: 'Restore Your Flow',
+    icon: 'drops',
+    color: '#60A5FA',
+  },
+  {
+    id: 'esoteric',
+    title: 'Esoteric Products',
+    description: 'Handpicked items charged with intention — candles, incense, oils, and tools for your spiritual practice.',
+    cta: 'Shop the Collection',
+    icon: 'sigil',
+    color: '#F5C77A',
+  },
+  {
+    id: 'baths',
+    title: 'Spiritual Baths',
+    description: 'Sacred baths prepared with flowers, herbs, and prayers to cleanse your aura and elevate your vibration.',
+    cta: 'Elevate Your Aura',
+    icon: 'bath',
+    color: '#F9A8D4',
+  },
+  {
+    id: 'essences',
+    title: 'Energy Essences',
+    description: 'Vibrational essences infused with healing frequencies to support your emotional and spiritual balance.',
+    cta: 'Explore Essences',
+    icon: 'vial',
+    color: '#6EE7B7',
+  },
+  {
+    id: 'tarot',
+    title: 'Tarot Reading',
+    description: 'Discover the messages the universe is sending you. Let the cards reveal what your soul already knows.',
+    cta: 'Consult the Cards',
+    icon: 'tarot',
+    color: '#C084FC',
+  },
+  {
+    id: 'channeling',
+    title: 'Spiritual Channeling',
+    description: 'Connect with higher dimensions through channeled messages that bring clarity, healing, and divine guidance.',
+    cta: 'Open the Channel',
+    icon: 'moon',
+    color: '#818CF8',
+  },
+  {
+    id: 'religious',
+    title: 'Religious Products',
+    description: 'Sacred images, candles, rosaries, and devotional items to honor your faith and deepen your spiritual practice.',
+    cta: 'View Products',
+    icon: 'cross',
+    color: '#F59E0B',
+  },
+];
+---
+
+<section id="rituals" class="services-section">
+  <!-- Background glow -->
+  <div class="services-bg-glow"></div>
+
+  <div class="services-inner">
+    <div class="section-header">
+      <p class="section-overline" data-i18n="services.overline">✦ &nbsp; What We Offer &nbsp; ✦</p>
+      <h2 class="section-title font-cinzel text-glow-lavender" data-i18n="services.title">Spiritual Offerings</h2>
+      <p class="section-subtitle font-cormorant" data-i18n="services.subtitle">
+        Every service is a doorway. Choose the one your soul is calling you toward.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      {services.map((svc) => (
+        <div class={`service-card glass-card card-${svc.id}`} data-id={svc.id}>
+          <!-- Icon area -->
+          <div class="card-icon-wrap" style={`--glow-color: ${svc.color};`}>
+            {svc.icon === 'cauldron' && (
+              <svg viewBox="0 0 80 80" class="service-icon" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="cag1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#C084FC"/>
+                    <stop offset="100%" stop-color="#3B1A5A"/>
+                  </linearGradient>
+                </defs>
+                <!-- Cauldron body -->
+                <ellipse cx="40" cy="55" rx="26" ry="8" fill="#3B1A5A" stroke="#C084FC" stroke-width="1.2" opacity="0.7"/>
+                <path d="M14 48 C14 38 26 32 40 32 C54 32 66 38 66 48 L62 62 C60 68 52 72 40 72 C28 72 20 68 18 62Z" fill="url(#cag1)" stroke="#C084FC" stroke-width="1.2"/>
+                <!-- Bubble wisps -->
+                <circle cx="32" cy="42" r="3" fill="rgba(192,132,252,0.4)" stroke="#C084FC" stroke-width="0.6"/>
+                <circle cx="42" cy="36" r="2" fill="rgba(192,132,252,0.3)" stroke="#C084FC" stroke-width="0.5"/>
+                <circle cx="50" cy="40" r="2.5" fill="rgba(192,132,252,0.35)" stroke="#C084FC" stroke-width="0.5"/>
+                <!-- Stars above -->
+                <path d="M40 18 L41.2 22 L45 22 L42.2 24.5 L43.2 28.5 L40 26.2 L36.8 28.5 L37.8 24.5 L35 22 L38.8 22Z" fill="#C084FC" opacity="0.85"/>
+                <circle cx="28" cy="22" r="1.5" fill="#FDF4FF" opacity="0.7"/>
+                <circle cx="52" cy="20" r="1.2" fill="#FDF4FF" opacity="0.6"/>
+                <!-- Handles -->
+                <path d="M14 50 C8 50 6 44 10 42" stroke="#C084FC" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <path d="M66 50 C72 50 74 44 70 42" stroke="#C084FC" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              </svg>
+            )}
+
+            {svc.icon === 'drops' && (
+              <svg viewBox="0 0 80 80" class="service-icon" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="drg1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#93C5FD"/>
+                    <stop offset="100%" stop-color="#2563EB"/>
+                  </linearGradient>
+                  <linearGradient id="drg2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#BAE6FD"/>
+                    <stop offset="100%" stop-color="#60A5FA"/>
+                  </linearGradient>
+                </defs>
+                <!-- Main drop -->
+                <path d="M40 12 C40 12 24 34 24 48 C24 57.6 31.2 65 40 65 C48.8 65 56 57.6 56 48 C56 34 40 12 40 12Z" fill="url(#drg1)" opacity="0.9"/>
+                <!-- Shine -->
+                <path d="M32 38 C31 42 31 46 33 50" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <!-- Small drops -->
+                <path d="M18 20 C18 20 12 30 12 36 C12 40.4 14.7 44 18 44 C21.3 44 24 40.4 24 36 C24 30 18 20 18 20Z" fill="url(#drg2)" opacity="0.7"/>
+                <path d="M62 26 C62 26 56 36 56 42 C56 46.4 58.7 50 62 50 C65.3 50 68 46.4 68 42 C68 36 62 26 62 26Z" fill="url(#drg2)" opacity="0.65"/>
+                <!-- Ripple at bottom -->
+                <ellipse cx="40" cy="68" rx="14" ry="3" fill="none" stroke="#60A5FA" stroke-width="1" opacity="0.5"/>
+                <ellipse cx="40" cy="70" rx="9" ry="2" fill="none" stroke="#60A5FA" stroke-width="0.8" opacity="0.3"/>
+              </svg>
+            )}
+
+            {svc.icon === 'sigil' && (
+              <svg viewBox="0 0 80 80" class="service-icon sigil-svg" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#F5C77A"/>
+                    <stop offset="100%" stop-color="#FAE0A6"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="40" cy="40" r="36" stroke="url(#sg1)" stroke-width="1.5" fill="none" opacity="0.7"/>
+                <circle cx="40" cy="40" r="26" stroke="url(#sg1)" stroke-width="1" fill="none" opacity="0.5"/>
+                <!-- 5-pointed star (pentagram) -->
+                <polygon points="40,8 47.6,32 72,32 52.2,47.6 59.8,72 40,56.4 20.2,72 27.8,47.6 8,32 32.4,32" stroke="url(#sg1)" stroke-width="1.4" fill="rgba(245,199,122,0.08)"/>
+                <circle cx="40" cy="40" r="4" fill="#F5C77A" opacity="0.9"/>
+                <circle cx="40" cy="40" r="1.6" fill="#2A0E3F"/>
+              </svg>
+            )}
+
+            {svc.icon === 'bath' && (
+              <svg viewBox="0 0 80 80" class="service-icon" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bag1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F9A8D4"/>
+                    <stop offset="100%" stop-color="#F472B6"/>
+                  </linearGradient>
+                </defs>
+                <!-- Tub shape -->
+                <path d="M10 46 L10 58 C10 62.4 13.6 66 18 66 L62 66 C66.4 66 70 62.4 70 58 L70 46Z" fill="url(#bag1)" opacity="0.8"/>
+                <rect x="10" y="42" width="60" height="6" rx="3" fill="#F9A8D4" opacity="0.6"/>
+                <!-- Faucet -->
+                <rect x="36" y="28" width="8" height="14" rx="3" fill="#F9A8D4" opacity="0.7"/>
+                <path d="M30 28 L50 28" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+                <!-- Flowers floating -->
+                <circle cx="26" cy="50" r="5" fill="#FDF4FF" opacity="0.7"/>
+                <circle cx="26" cy="50" r="2" fill="#F472B6" opacity="0.9"/>
+                <circle cx="42" cy="52" r="4" fill="#FDF4FF" opacity="0.65"/>
+                <circle cx="42" cy="52" r="1.6" fill="#F472B6" opacity="0.9"/>
+                <circle cx="57" cy="49" r="5" fill="#FDF4FF" opacity="0.7"/>
+                <circle cx="57" cy="49" r="2" fill="#F472B6" opacity="0.9"/>
+                <!-- Flower petals suggestion -->
+                <path d="M22 46 C24 44 28 44 26 46 C28 48 28 52 26 50 C24 52 22 52 22 50 C20 52 20 48 22 46Z" fill="#F9A8D4" opacity="0.5"/>
+                <!-- Sparkle -->
+                <path d="M62 20 L63 24 L67 24 L64 26.5 L65 30.5 L62 28 L59 30.5 L60 26.5 L57 24 L61 24Z" fill="#F5C77A" opacity="0.75"/>
+              </svg>
+            )}
+
+            {svc.icon === 'vial' && (
+              <svg viewBox="0 0 80 80" class="service-icon" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="vg1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#A7F3D0"/>
+                    <stop offset="100%" stop-color="#059669"/>
+                  </linearGradient>
+                  <linearGradient id="vg2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6EE7B7"/>
+                    <stop offset="100%" stop-color="#34D399"/>
+                  </linearGradient>
+                </defs>
+                <!-- Large vial -->
+                <rect x="30" y="18" width="20" height="6" rx="3" fill="#6EE7B7" opacity="0.7"/>
+                <path d="M32 24 L28 50 C28 58 32 64 40 64 C48 64 52 58 52 50 L48 24Z" fill="url(#vg1)" opacity="0.85"/>
+                <!-- Liquid fill -->
+                <path d="M31 44 L28.5 50 C28.5 58 32 63 40 63 C48 63 51.5 57 51.5 50 L49 44Z" fill="url(#vg2)" opacity="0.9"/>
+                <!-- Shine -->
+                <path d="M33 30 L32 42" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <!-- Small vial left -->
+                <rect x="14" y="30" width="12" height="4" rx="2" fill="#6EE7B7" opacity="0.6"/>
+                <path d="M15 34 L13 48 C13 53 16 57 20 57 C24 57 27 53 27 48 L25 34Z" fill="url(#vg1)" opacity="0.7"/>
+                <!-- Stars -->
+                <circle cx="60" cy="22" r="2" fill="#6EE7B7" opacity="0.8"/>
+                <circle cx="65" cy="34" r="1.5" fill="#A7F3D0" opacity="0.6"/>
+                <path d="M58 42 L58.8 44.5 L61.5 44.5 L59.4 46 L60.2 48.5 L58 47 L55.8 48.5 L56.6 46 L54.5 44.5 L57.2 44.5Z" fill="#6EE7B7" opacity="0.7"/>
+              </svg>
+            )}
+
+            {svc.icon === 'tarot' && (
+              <svg viewBox="0 0 80 80" class="service-icon" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3B1A5A"/>
+                    <stop offset="100%" stop-color="#5B2878"/>
+                  </linearGradient>
+                </defs>
+                <!-- Back card -->
+                <rect x="4" y="6" width="44" height="62" rx="5" fill="url(#tg1)" stroke="#C084FC" stroke-width="1.2" transform="rotate(-8 26 37)" opacity="0.7"/>
+                <!-- Middle card -->
+                <rect x="10" y="4" width="44" height="62" rx="5" fill="url(#tg1)" stroke="#F472B6" stroke-width="1.2" transform="rotate(-2 32 35)" opacity="0.85"/>
+                <!-- Front card -->
+                <rect x="16" y="4" width="44" height="62" rx="5" fill="#4B2068" stroke="#F5C77A" stroke-width="1.4"/>
+                <!-- Moon on front -->
+                <path d="M38 16 C34 12 28 15 29 22 C27 18 32 14 38 16Z" fill="#F5C77A" opacity="0.9"/>
+                <!-- Stars -->
+                <circle cx="32" cy="28" r="1.8" fill="#FDF4FF" opacity="0.8"/>
+                <circle cx="46" cy="22" r="1.4" fill="#C084FC" opacity="0.9"/>
+                <circle cx="40" cy="38" r="1.4" fill="#FDF4FF" opacity="0.7"/>
+                <!-- Eye in triangle -->
+                <polygon points="38,46 27,64 49,64" stroke="#C084FC" stroke-width="1.4" fill="none"/>
+                <circle cx="38" cy="57" r="4" fill="#C084FC" opacity="0.85"/>
+                <circle cx="38" cy="57" r="1.6" fill="#2A0E3F"/>
+              </svg>
+            )}
+
+            {svc.icon === 'moon' && (
+              <svg viewBox="0 0 80 80" class="service-icon" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#A5B4FC"/>
+                    <stop offset="100%" stop-color="#6366F1"/>
+                  </linearGradient>
+                </defs>
+                <!-- Moon crescent -->
+                <path d="M48 14 C36 14 26 23 26 35 C26 47 35 57 48 57 C44 54 40 48 40 41 C40 28 44 19 48 14Z" fill="url(#mg1)" opacity="0.9"/>
+                <!-- Radiating lines (channeling waves) -->
+                <path d="M54 20 L62 12" stroke="#818CF8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+                <path d="M58 30 L68 26" stroke="#818CF8" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                <path d="M58 42 L68 44" stroke="#818CF8" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <!-- Stars -->
+                <path d="M26 18 L27.2 22 L31 22 L28.2 24.5 L29.2 28.5 L26 26 L22.8 28.5 L23.8 24.5 L21 22 L24.8 22Z" fill="#A5B4FC" opacity="0.85"/>
+                <circle cx="16" cy="38" r="2" fill="#C7D2FE" opacity="0.7"/>
+                <circle cx="20" cy="54" r="1.5" fill="#C7D2FE" opacity="0.6"/>
+                <circle cx="58" cy="56" r="1.8" fill="#A5B4FC" opacity="0.65"/>
+                <!-- Dots beneath moon -->
+                <circle cx="34" cy="64" r="1.5" fill="#818CF8" opacity="0.5"/>
+                <circle cx="40" cy="67" r="1.2" fill="#818CF8" opacity="0.4"/>
+                <circle cx="46" cy="64" r="1.5" fill="#818CF8" opacity="0.5"/>
+              </svg>
+            )}
+
+            {svc.icon === 'cross' && (
+              <svg viewBox="0 0 80 80" class="service-icon" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="crg1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FCD34D"/>
+                    <stop offset="100%" stop-color="#D97706"/>
+                  </linearGradient>
+                </defs>
+                <!-- Cross -->
+                <rect x="34" y="8" width="12" height="64" rx="4" fill="url(#crg1)" opacity="0.9"/>
+                <rect x="14" y="24" width="52" height="12" rx="4" fill="url(#crg1)" opacity="0.9"/>
+                <!-- Halo / radiance -->
+                <circle cx="40" cy="24" r="16" stroke="#F5C77A" stroke-width="1" fill="none" opacity="0.35"/>
+                <circle cx="40" cy="24" r="22" stroke="#F5C77A" stroke-width="0.7" fill="none" opacity="0.2"/>
+                <!-- Rays -->
+                <line x1="40" y1="4" x2="40" y2="0" stroke="#F5C77A" stroke-width="1.2" opacity="0.5"/>
+                <line x1="52" y1="7" x2="55" y2="4" stroke="#F5C77A" stroke-width="1.2" opacity="0.4"/>
+                <line x1="28" y1="7" x2="25" y2="4" stroke="#F5C77A" stroke-width="1.2" opacity="0.4"/>
+                <line x1="60" y1="16" x2="63" y2="14" stroke="#F5C77A" stroke-width="1.2" opacity="0.35"/>
+                <line x1="20" y1="16" x2="17" y2="14" stroke="#F5C77A" stroke-width="1.2" opacity="0.35"/>
+                <!-- Shine on cross -->
+                <rect x="36" y="10" width="4" height="20" rx="2" fill="rgba(255,255,255,0.2)"/>
+              </svg>
+            )}
+          </div>
+
+          <!-- Text -->
+          <div class="card-body">
+            <h3 class="card-title font-cinzel" data-i18n={`services.${svc.id}.title`}>{svc.title}</h3>
+            <p class="card-desc" data-i18n={`services.${svc.id}.desc`}>{svc.description}</p>
+            <a href={`#${svc.id}`} class="card-link" style={`color: ${svc.color};`}>
+              <span data-i18n={`services.${svc.id}.cta`}>{svc.cta}</span> &nbsp;→
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from('.service-card', {
+    y: 60,
+    opacity: 0,
+    duration: 1,
+    stagger: 0.15,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.services-section',
+      start: 'top 75%',
+    },
+  });
+</script>
+
+<style>
+  .services-section {
+    position: relative;
+    padding: 8rem 1.5rem;
+    background: linear-gradient(180deg, #2A0E3F 0%, #1E0A30 100%);
+    overflow: hidden;
+  }
+
+  .services-bg-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(192,132,252,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .services-inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  /* Header */
+  .section-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 600px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: #FDF4FF;
+    letter-spacing: 0.04em;
+  }
+
+  .section-subtitle {
+    margin: 0;
+    font-size: clamp(1rem, 1.8vw, 1.3rem);
+    font-style: italic;
+    color: rgba(253,244,255,0.65);
+  }
+
+  /* Grid */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  /* Card */
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem 1.75rem 2rem;
+    gap: 1.5rem;
+    cursor: pointer;
+    height: 100%;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow  0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.4s ease;
+    will-change: transform;
+  }
+
+  .service-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 40px rgba(244,114,182,0.22), 0 20px 60px rgba(0,0,0,0.35);
+    border-color: rgba(244,114,182,0.38);
+  }
+
+  /* Icon wrapper */
+  .card-icon-wrap {
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(59,26,90,0.6);
+    border: 1px solid rgba(192,132,252,0.2);
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+
+  .service-card:hover .card-icon-wrap {
+    box-shadow: 0 0 35px rgba(var(--glow-color, 192,132,252), 0.4);
+    border-color: rgba(192,132,252,0.5);
+  }
+
+  .service-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  /* Sigil gets glow anim */
+  .sigil-svg { animation: sigil-glow 3.5s ease-in-out infinite; }
+
+  /* Text */
+  .card-body { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; flex: 1; justify-content: flex-start; }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #FDF4FF;
+    letter-spacing: 0.05em;
+  }
+
+  .card-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: rgba(253,244,255,0.68);
+    font-weight: 300;
+  }
+
+  .card-link {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: opacity 0.3s;
+  }
+
+  .card-link:hover { opacity: 0.75; }
+
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 580px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>

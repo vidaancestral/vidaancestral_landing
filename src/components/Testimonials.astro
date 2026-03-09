@@ -1,0 +1,300 @@
+---
+const testimonials = [
+  {
+    name: 'Valentina R.',
+    location: 'Miami, FL',
+    text: 'I felt immediate peace after the cleansing ritual. It was as if years of emotional weight simply lifted from my shoulders.',
+    stars: 5,
+    service: 'Energy Cleansing',
+  },
+  {
+    name: 'Camila M.',
+    location: 'Bogotá, CO',
+    text: 'The tarot reading described my situation with such precision that I had chills throughout. The guidance was exactly what I needed.',
+    stars: 5,
+    service: 'Tarot Reading',
+  },
+  {
+    name: 'Isabella F.',
+    location: 'New York, NY',
+    text: 'I will return again and again. The spiritual protection ritual brought a calm and clarity I had not felt in years.',
+    stars: 5,
+    service: 'Spiritual Protection',
+  },
+  {
+    name: 'Sofía A.',
+    location: 'Madrid, ES',
+    text: 'My crystal set arrived charged with beautiful energy. I felt the shift in my home the moment I placed them.',
+    stars: 5,
+    service: 'Crystals & Amulets',
+  },
+  {
+    name: 'Luciana T.',
+    location: 'Buenos Aires, AR',
+    text: 'The connection is real. I came skeptical and left transformed. My reading touched truths I had never shared with anyone.',
+    stars: 5,
+    service: 'Tarot Reading',
+  },
+  {
+    name: 'Andrea P.',
+    location: 'México City, MX',
+    text: 'Every ritual is held with such reverence and love. I feel seen, heard, and aligned every single time.',
+    stars: 5,
+    service: 'Energy Cleansing',
+  },
+];
+
+// Duplicate for seamless marquee loop
+const doubled = [...testimonials, ...testimonials];
+---
+
+<section id="shop" class="testimonials-section">
+  <!-- Header -->
+  <div class="testimonials-header">
+    <p class="section-overline" data-i18n="testimonials.overline">✦ &nbsp; Voices of Light &nbsp; ✦</p>
+    <h2 class="t-title font-cinzel text-glow-lavender" data-i18n="testimonials.title">What the Community Says</h2>
+    <p class="t-subtitle font-cormorant" data-i18n="testimonials.subtitle">
+      Transformations shared by souls who chose to trust the energy.
+    </p>
+  </div>
+
+  <!-- Marquee track -->
+  <div class="testimonials-track" aria-label="Testimonials carousel">
+    <div class="testimonials-inner">
+      {doubled.map((t) => (
+        <div class="t-card glass-card">
+          <!-- Stars -->
+          <div class="t-stars">
+            {Array.from({ length: t.stars }).map(() => (
+              <svg viewBox="0 0 20 20" class="t-star" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 2 L12.4 7.8 L18.5 8.3 L14 12.3 L15.5 18.3 L10 15 L4.5 18.3 L6 12.3 L1.5 8.3 L7.6 7.8Z"
+                  fill="#F5C77A"/>
+              </svg>
+            ))}
+          </div>
+
+          <!-- Quote -->
+          <p class="t-quote font-cormorant">&ldquo;{t.text}&rdquo;</p>
+
+          <!-- Author -->
+          <div class="t-author">
+            <div class="t-avatar">
+              {t.name.slice(0, 1)}
+            </div>
+            <div class="t-author-info">
+              <p class="t-name">{t.name}</p>
+              <p class="t-meta">
+                <span class="t-loc">{t.location}</span>
+                <span class="t-service-tag">{t.service}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Gradient fade edges -->
+  <div class="track-fade track-fade-left"  aria-hidden="true"></div>
+  <div class="track-fade track-fade-right" aria-hidden="true"></div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from('.t-title, .t-subtitle, .section-overline', {
+    y: 30,
+    opacity: 0,
+    duration: 1,
+    stagger: 0.15,
+    ease: 'power2.out',
+    scrollTrigger: { trigger: '.testimonials-section', start: 'top 75%' },
+  });
+</script>
+
+<style>
+  .testimonials-section {
+    position: relative;
+    padding: 8rem 0;
+    background: linear-gradient(180deg, #2A0E3F 0%, #3B1A5A 50%, #2A0E3F 100%);
+    overflow: hidden;
+  }
+
+  /* Background shimmer */
+  .testimonials-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(192,132,252,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(244,114,182,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Header */
+  .testimonials-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 4rem;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .t-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: #FDF4FF;
+    letter-spacing: 0.04em;
+  }
+
+  .t-subtitle {
+    margin: 0;
+    font-size: clamp(1rem, 1.8vw, 1.3rem);
+    font-style: italic;
+    color: rgba(253,244,255,0.65);
+  }
+
+  /* Marquee */
+  .testimonials-track {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .testimonials-inner {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    /* Total width = 6 cards × 360px + 6 gaps × 24px. Doubled = ×2 for seamless loop */
+    width: max-content;
+    animation: marquee 42s linear infinite;
+  }
+
+  .testimonials-inner:hover {
+    animation-play-state: paused;
+  }
+
+  /* Card */
+  .t-card {
+    flex-shrink: 0;
+    width: 360px;
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  /* Stars */
+  .t-stars {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .t-star {
+    width: 18px;
+    height: 18px;
+    animation: twinkle 2.5s ease-in-out infinite;
+  }
+
+  .t-star:nth-child(2) { animation-delay: 0.3s; }
+  .t-star:nth-child(3) { animation-delay: 0.6s; }
+  .t-star:nth-child(4) { animation-delay: 0.9s; }
+  .t-star:nth-child(5) { animation-delay: 1.2s; }
+
+  /* Quote */
+  .t-quote {
+    margin: 0;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    font-style: italic;
+    line-height: 1.7;
+    color: rgba(253,244,255,0.82);
+    font-weight: 400;
+  }
+
+  /* Author */
+  .t-author {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(192,132,252,0.15);
+  }
+
+  .t-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C084FC, #F472B6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Cinzel", serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #FDF4FF;
+    flex-shrink: 0;
+  }
+
+  .t-author-info { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .t-name {
+    margin: 0;
+    font-family: "Cinzel", serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #FDF4FF;
+    letter-spacing: 0.04em;
+  }
+
+  .t-meta {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .t-loc {
+    font-size: 0.72rem;
+    color: rgba(253,244,255,0.5);
+  }
+
+  .t-service-tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    background: rgba(192,132,252,0.15);
+    border: 1px solid rgba(192,132,252,0.25);
+    color: #C084FC;
+    text-transform: uppercase;
+  }
+
+  /* Fade edges */
+  .track-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .track-fade-left {
+    left: 0;
+    background: linear-gradient(to right, #2A0E3F, transparent);
+  }
+
+  .track-fade-right {
+    right: 0;
+    background: linear-gradient(to left, #2A0E3F, transparent);
+  }
+</style>
